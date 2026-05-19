@@ -66,16 +66,9 @@
 
         .group-name {
             font-size: 1.3em;
-            margin-bottom: 10px;
+            margin-bottom: 30px;
             opacity: 0.95;
             font-weight: 500;
-        }
-
-        .participants {
-            font-size: 1em;
-            margin-bottom: 30px;
-            opacity: 0.8;
-            font-weight: 400;
         }
 
         .description {
@@ -226,8 +219,7 @@
     <div class="container">
         <div class="icon">🎉</div>
         <h1>You're Invited!</h1>
-        <p class="group-name" id="groupName">Join a Split group</p>
-        <p class="participants" id="participants"></p>
+        <p class="group-name">Join a Split group</p>
         <p class="description">Split makes it easy to share expenses with friends and family. Track who paid what, settle up fairly, and sync offline with mesh networking.</p>
         
         <a href="#" id="openApp" class="button">Open in Split</a>
@@ -279,20 +271,7 @@
         const groupName = params.get('name');
         const participantsParam = params.get('p');
 
-        // Update UI with group info
-        if (groupName) {
-            document.getElementById('groupName').textContent = `Join "${decodeURIComponent(groupName)}"`;
-        }
-
-        if (participantsParam) {
-            const participantsList = participantsParam.split(',').map(p => decodeURIComponent(p));
-            const participantsText = participantsList.length > 3 
-                ? `with ${participantsList.slice(0, 3).join(', ')} and ${participantsList.length - 3} others`
-                : `with ${participantsList.join(', ')}`;
-            document.getElementById('participants').textContent = participantsText;
-        }
-
-        // Build deep link
+        // Build deep link with all parameters
         const deepLink = `split://invite?id=${groupId}&name=${groupName}&p=${participantsParam}`;
         document.getElementById('openApp').href = deepLink;
 
